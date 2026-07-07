@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+:root {
+  --background: #111111;
+  --foreground: #ffffff;
+  --card: #1b1b1b;
+  --secondary-text: #cfcfcf;
+  --border: rgba(212, 175, 55, 0.12);
+  --glass-bg: rgba(27, 27, 27, 0.65);
+  --glass-border: rgba(212, 175, 55, 0.2);
+  --glass-shadow: rgba(0, 0, 0, 0.4);
+}
+
+.light-mode {
+  --background: #fbf9f6;
+  --foreground: #111111;
+  --card: #ffffff;
+  --secondary-text: #4a4a4a;
+  --border: rgba(212, 175, 55, 0.2);
+  --glass-bg: rgba(255, 255, 255, 0.75);
+  --glass-border: rgba(212, 175, 55, 0.3);
+  --glass-shadow: rgba(184, 134, 11, 0.08);
+}
+
+@theme {
+  --color-gold: #d4af37;
+  --color-gold-dark: #b8860b;
+  --color-gold-light: #f3e5ab;
+  --color-luxury-bg: var(--background);
+  --color-luxury-card: var(--card);
+  --color-luxury-text: var(--foreground);
+  --color-luxury-secondary: var(--secondary-text);
+  --color-luxury-border: var(--border);
+  --color-luxury-accent: #ff8c00;
+  --font-playfair: var(--font-playfair), serif;
+  --font-poppins: var(--font-poppins), sans-serif;
+  
+  --animate-gold-glow: gold-glow 3s infinite alternate;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-spin-slow: spin 20s linear infinite;
+  
+  @keyframes gold-glow {
+    0% {
+      box-shadow: 0 0 5px rgba(212, 175, 55, 0.2), 0 0 10px rgba(212, 175, 55, 0.1);
+    }
+    100% {
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.5), 0 0 25px rgba(212, 175, 55, 0.2);
+    }
+  }
+  @keyframes float {
+    0% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+    100% {
+      transform: translateY(0px);
+    }
+  }
+}
+
+/* Custom Base Styles */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-poppins), sans-serif;
+  transition: background-color 0.5s ease, color 0.5s ease;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6, .font-display {
+  font-family: var(--font-playfair), serif;
+}
+
+/* Glassmorphism utility classes */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 32px 0 var(--glass-shadow);
+}
+
+.glass-card {
+  background: rgba(27, 27, 27, 0.4);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(212, 175, 55, 0.08);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.light-mode .glass-card {
+  background: rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(212, 175, 55, 0.15);
+}
+
+.glass-card:hover {
+  border-color: rgba(212, 175, 55, 0.4);
+  box-shadow: 0 12px 30px rgba(212, 175, 55, 0.08);
+  transform: translateY(-4px);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: #d4af37;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b8860b;
+}
+
+/* Custom Gold Text Gradient */
+.gold-text-gradient {
+  background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #b8860b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Custom swiper bullet style adjustment */
+.swiper-pagination-bullet {
+  background: var(--foreground) !important;
+  opacity: 0.3 !important;
+}
+.swiper-pagination-bullet-active {
+  background: #d4af37 !important;
+  opacity: 1 !important;
+  width: 24px !important;
+  border-radius: 4px !important;
+  transition: all 0.3s ease !important;
+}
